@@ -1045,6 +1045,64 @@ def arrestGroundsParagraphNamed : List Nat := [2]
 def evidenceDefinition : List Nat := [2]
 /-- Line 8960: не допускається накладення арешту з інших підстав. -/
 def arrestGrounds : List Nat := [3]
+/-- Line 728: вісімдесят. -/
+def generalOnlyThreshold : List Nat := [80]
+/-- Line 7166: сто. -/
+def notSimplifiedThreshold : List Nat := [100]
+/-- Line 5108: першою. -/
+def counterclaimLeft : List Nat := [1]
+/-- Line 5111: першої / другої. -/
+def counterclaimReturned : List Nat := [1, 2]
+/-- Line 4838: рішення або постанова суду. -/
+def refusalNames : List Nat := [170]
+/-- Line 6344: постанова чи ухвала суду про закриття провадження. -/
+def closureNames : List Nat := [238]
+/-- Line 4139: визначені цією статтею. -/
+def measuresDefinedBy : List Nat := [150]
+/-- Line 4160: позов може бути забезпечено. -/
+def measuresListedIn : List Nat := [151]
+/-- Line 5474: 1 / 6. -/
+def suspensionAtMerits : List Nat := [1, 2, 3, 4, 5, 6]
+/-- Line 6269: 6. -/
+def settlementGround : List Nat := [6]
+/-- Line 5291: до початку розгляду справи по суті. -/
+def settlementOnlyBefore : List Nat := [184]
+/-- Line 2321: з ініціативи суду або учасників справи. -/
+def witnessByCourtOrParties : List Nat := [65]
+/-- Line 2897: за заявою учасника справи. -/
+def witnessByApplication : List Nat := [92]
+/-- Line 4622: суд вирішує справу. -/
+def noResponseCourtDecides : List Nat := [162]
+/-- Line 5069: суд має право вирішити спір. -/
+def noResponseCourtMay : List Nat := [175]
+/-- Line 8078: 7. -/
+def lrTravelBanByApplication : List Nat := [283]
+/-- Line 8138: 96. -/
+def lrApplicationHours : List Nat := [96]
+/-- Line 8780: позовна заява. -/
+def lrTravelBanByClaim : List Nat := [2890200]
+/-- Line 8783: 48. -/
+def lrClaimHours : List Nat := [48]
+/-- Line 9770: 382. -/
+def lrFineAppealRefersTo : List Nat := [3820000]
+/-- Line 12155: штраф. -/
+def lrFineImposedIn : List Nat := [3820300]
+/-- Line 11750: може бути оскаржено у загальному порядку. -/
+def lrImmediateEnforcementAppeal : List Nat := [371]
+/-- Line 7739: 280 / 281 / 283 2 / 287 / 288 / 289 4. -/
+def lrUrgentCassationList : List Nat := [2800000, 2810000, 2830200, 2870000, 2880000, 2890400]
+/-- Line 10763: 280 / 281 / 287 / 288. -/
+def lrCassationFilterList : List Nat := [2800000, 2810000, 2870000, 2880000]
+/-- Line 8135: відмову в прийнятті заяви. -/
+def lrAppealNames : List Nat := [6]
+/-- Line 8123: відмовляє у відкритті провадження. -/
+def lrArticleProvides : List Nat := [4]
+/-- Line 7358: за правилами загального позовного провадження. -/
+def lrNormativeActsGeneral : List Nat := [264]
+/-- Line 7382: за правилами спрощеного позовного провадження. -/
+def lrNormativeActsSimplified : List Nat := [265]
+/-- Line 12533: 3 / 6. -/
+def lrTransitionalRange : List Nat := [3, 4, 5, 6]
 
 theorem reference_count : references.length = 491 := rfl
 theorem self_reference_count : selfReferences.length = 480 := rfl
@@ -1107,6 +1165,51 @@ theorem executed_at_once_outside_the_list :
 /-- Part nine of article 289-6 names the grounds «of the second paragraph of part two»; the
 second paragraph defines evidence, the grounds stand in the third. -/
 theorem arrest_grounds_paragraph_differs : arrestGroundsParagraphNamed = evidenceDefinition ∧ arrestGroundsParagraphNamed ≠ arrestGrounds := by
+  decide
+
+/-- Two parallel lists give two thresholds for the same category of claimant. -/
+theorem two_thresholds_for_one_category :
+    (generalOnlyThreshold.zip notSimplifiedThreshold).all (fun p => decide (p.1 < p.2)) = true := by
+  decide
+
+/-- A breach of part one leads to article 169 under part two and to return under part three. -/
+theorem counterclaim_breach_has_two_outcomes :
+    counterclaimLeft.all (counterclaimReturned.contains ·) = true := by
+  decide
+
+/-- Suspension at the merits stage allows ground six, a procedure allowed only before that stage. -/
+theorem merits_stage_allows_an_earlier_ground :
+    settlementGround.all (suspensionAtMerits.contains ·) = true ∧ settlementOnlyBefore = [184] := by
+  decide
+
+/-- Wordings of the linear read of the first half of the Code. -/
+theorem linear_read_first_half :
+    refusalNames = [170] ∧ closureNames = [238] ∧ measuresDefinedBy = [150] ∧ measuresListedIn = [151] ∧
+      witnessByCourtOrParties = [65] ∧ witnessByApplication = [92] ∧ noResponseCourtDecides = [162] ∧ noResponseCourtMay = [175] := by
+  decide
+
+/-- The same request of the tax authority: an application decided within 96 hours and a claim
+heard within 48. -/
+theorem one_request_two_procedures :
+    lrTravelBanByApplication = [283] ∧ lrTravelBanByClaim = [2890200] ∧ (lrClaimHours.zip lrApplicationHours).all (fun p => decide (p.1 < p.2)) = true := by
+  decide
+
+/-- The appeal list names article 382 for fines; the fine stands in article 382-3. -/
+theorem fine_is_in_another_article : lrFineAppealRefersTo ≠ lrFineImposedIn := by
+  decide
+
+/-- Two articles of the first list of urgent cases are absent from the second. -/
+theorem two_lists_of_urgent_cases :
+    lrUrgentCassationList.filter (fun a => !lrCassationFilterList.contains a) = [2830200, 2890400] := by
+  decide
+
+/-- The transitional range «3–6» runs over point 5, which is excluded. -/
+theorem transitional_range_covers_point_five : lrTransitionalRange.contains 5 = true := by
+  decide
+
+/-- Wordings of the linear read of the second half of the Code. -/
+theorem linear_read_second_half :
+    lrImmediateEnforcementAppeal = [371] ∧ lrAppealNames = [6] ∧ lrArticleProvides = [4] ∧ lrNormativeActsGeneral = [264] ∧ lrNormativeActsSimplified = [265] := by
   decide
 
 end KasReferences.Generated

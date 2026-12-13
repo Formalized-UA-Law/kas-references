@@ -11989,6 +11989,324 @@
       "values": [
         3
       ]
+    },
+    {
+      "line": 728,
+      "name": "generalOnlyThreshold",
+      "words": [
+        "вісімдесят"
+      ],
+      "values": [
+        80
+      ]
+    },
+    {
+      "line": 7166,
+      "name": "notSimplifiedThreshold",
+      "words": [
+        "сто"
+      ],
+      "values": [
+        100
+      ]
+    },
+    {
+      "line": 5108,
+      "name": "counterclaimLeft",
+      "words": [
+        "першою"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 5111,
+      "name": "counterclaimReturned",
+      "words": [
+        "першої",
+        "другої"
+      ],
+      "values": [
+        1,
+        2
+      ]
+    },
+    {
+      "line": 4838,
+      "name": "refusalNames",
+      "words": [
+        "рішення або постанова суду"
+      ],
+      "values": [
+        170
+      ]
+    },
+    {
+      "line": 6344,
+      "name": "closureNames",
+      "words": [
+        "постанова чи ухвала суду про закриття провадження"
+      ],
+      "values": [
+        238
+      ]
+    },
+    {
+      "line": 4139,
+      "name": "measuresDefinedBy",
+      "words": [
+        "визначені цією статтею"
+      ],
+      "values": [
+        150
+      ]
+    },
+    {
+      "line": 4160,
+      "name": "measuresListedIn",
+      "words": [
+        "позов може бути забезпечено"
+      ],
+      "values": [
+        151
+      ]
+    },
+    {
+      "line": 5474,
+      "name": "suspensionAtMerits",
+      "words": [
+        "1",
+        "6"
+      ],
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "line": 6269,
+      "name": "settlementGround",
+      "words": [
+        "6"
+      ],
+      "values": [
+        6
+      ]
+    },
+    {
+      "line": 5291,
+      "name": "settlementOnlyBefore",
+      "words": [
+        "до початку розгляду справи по суті"
+      ],
+      "values": [
+        184
+      ]
+    },
+    {
+      "line": 2321,
+      "name": "witnessByCourtOrParties",
+      "words": [
+        "з ініціативи суду або учасників справи"
+      ],
+      "values": [
+        65
+      ]
+    },
+    {
+      "line": 2897,
+      "name": "witnessByApplication",
+      "words": [
+        "за заявою учасника справи"
+      ],
+      "values": [
+        92
+      ]
+    },
+    {
+      "line": 4622,
+      "name": "noResponseCourtDecides",
+      "words": [
+        "суд вирішує справу"
+      ],
+      "values": [
+        162
+      ]
+    },
+    {
+      "line": 5069,
+      "name": "noResponseCourtMay",
+      "words": [
+        "суд має право вирішити спір"
+      ],
+      "values": [
+        175
+      ]
+    },
+    {
+      "line": 8078,
+      "name": "lrTravelBanByApplication",
+      "words": [
+        "7"
+      ],
+      "values": [
+        283
+      ]
+    },
+    {
+      "line": 8138,
+      "name": "lrApplicationHours",
+      "words": [
+        "96"
+      ],
+      "values": [
+        96
+      ]
+    },
+    {
+      "line": 8780,
+      "name": "lrTravelBanByClaim",
+      "words": [
+        "позовна заява"
+      ],
+      "values": [
+        2890200
+      ]
+    },
+    {
+      "line": 8783,
+      "name": "lrClaimHours",
+      "words": [
+        "48"
+      ],
+      "values": [
+        48
+      ]
+    },
+    {
+      "line": 9770,
+      "name": "lrFineAppealRefersTo",
+      "words": [
+        "382"
+      ],
+      "values": [
+        3820000
+      ]
+    },
+    {
+      "line": 12155,
+      "name": "lrFineImposedIn",
+      "words": [
+        "штраф"
+      ],
+      "values": [
+        3820300
+      ]
+    },
+    {
+      "line": 11750,
+      "name": "lrImmediateEnforcementAppeal",
+      "words": [
+        "може бути оскаржено у загальному порядку"
+      ],
+      "values": [
+        371
+      ]
+    },
+    {
+      "line": 7739,
+      "name": "lrUrgentCassationList",
+      "words": [
+        "280",
+        "281",
+        "283 2",
+        "287",
+        "288",
+        "289 4"
+      ],
+      "values": [
+        2800000,
+        2810000,
+        2830200,
+        2870000,
+        2880000,
+        2890400
+      ]
+    },
+    {
+      "line": 10763,
+      "name": "lrCassationFilterList",
+      "words": [
+        "280",
+        "281",
+        "287",
+        "288"
+      ],
+      "values": [
+        2800000,
+        2810000,
+        2870000,
+        2880000
+      ]
+    },
+    {
+      "line": 8135,
+      "name": "lrAppealNames",
+      "words": [
+        "відмову в прийнятті заяви"
+      ],
+      "values": [
+        6
+      ]
+    },
+    {
+      "line": 8123,
+      "name": "lrArticleProvides",
+      "words": [
+        "відмовляє у відкритті провадження"
+      ],
+      "values": [
+        4
+      ]
+    },
+    {
+      "line": 7358,
+      "name": "lrNormativeActsGeneral",
+      "words": [
+        "за правилами загального позовного провадження"
+      ],
+      "values": [
+        264
+      ]
+    },
+    {
+      "line": 7382,
+      "name": "lrNormativeActsSimplified",
+      "words": [
+        "за правилами спрощеного позовного провадження"
+      ],
+      "values": [
+        265
+      ]
+    },
+    {
+      "line": 12533,
+      "name": "lrTransitionalRange",
+      "words": [
+        "3",
+        "6"
+      ],
+      "values": [
+        3,
+        4,
+        5,
+        6
+      ]
     }
   ],
   "guards": [
@@ -12023,7 +12341,7 @@
   "counts": {
     "reference": 491,
     "selfReference": 480,
-    "pin": 25
+    "pin": 54
   },
   "tallies": {
     "byKind": {
