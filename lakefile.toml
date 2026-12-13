@@ -1,0 +1,6 @@
+name = "kasReferences"
+version = "0.1.0"
+defaultTargets = ["KasReferences"]
+
+[[lean_lib]]
+name = "KasReferences"
