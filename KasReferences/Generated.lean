@@ -1039,6 +1039,12 @@ def atOnce2832 : List Nat := [2830200]
 def atOnce285 : List Nat := [2850000]
 /-- Line 11726: 289 6 / 289 7 / 289 8 / 289. -/
 def atOnceArticlesIn371 : List Nat := [2890600, 2890700, 2890800, 2890000]
+/-- Line 9041: другим. -/
+def arrestGroundsParagraphNamed : List Nat := [2]
+/-- Line 8957: для цілей цієї статті майно є доказом. -/
+def evidenceDefinition : List Nat := [2]
+/-- Line 8960: не допускається накладення арешту з інших підстав. -/
+def arrestGrounds : List Nat := [3]
 
 theorem reference_count : references.length = 491 := rfl
 theorem self_reference_count : selfReferences.length = 480 := rfl
@@ -1096,6 +1102,11 @@ theorem no_panel_is_three_and_five (judges : Nat) :
 /-- Three articles say their decisions are executed at once and are not in the list of article 371. -/
 theorem executed_at_once_outside_the_list :
     (atOnce28910 ++ atOnce2832 ++ atOnce285).filter (fun a => !atOnceArticlesIn371.contains a) = [2891000, 2830200, 2850000] := by
+  decide
+
+/-- Part nine of article 289-6 names the grounds «of the second paragraph of part two»; the
+second paragraph defines evidence, the grounds stand in the third. -/
+theorem arrest_grounds_paragraph_differs : arrestGroundsParagraphNamed = evidenceDefinition ∧ arrestGroundsParagraphNamed ≠ arrestGrounds := by
   decide
 
 end KasReferences.Generated

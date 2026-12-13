@@ -11959,6 +11959,36 @@
         2890800,
         2890000
       ]
+    },
+    {
+      "line": 9041,
+      "name": "arrestGroundsParagraphNamed",
+      "words": [
+        "другим"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 8957,
+      "name": "evidenceDefinition",
+      "words": [
+        "для цілей цієї статті майно є доказом"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 8960,
+      "name": "arrestGrounds",
+      "words": [
+        "не допускається накладення арешту з інших підстав"
+      ],
+      "values": [
+        3
+      ]
     }
   ],
   "guards": [
@@ -11980,11 +12010,20 @@
       ]
     }
   ],
-  "blocks": [],
+  "blocks": [
+    {
+      "name": "article2896PartTwo",
+      "lines": [
+        8954,
+        8957,
+        8960
+      ]
+    }
+  ],
   "counts": {
     "reference": 491,
     "selfReference": 480,
-    "pin": 22
+    "pin": 25
   },
   "tallies": {
     "byKind": {

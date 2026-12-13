@@ -72,6 +72,9 @@ PINS = [
     (8402, "atOnce2832", r"^(12) рішення суду у справах визначених цією статтею підлягають негайному виконанню", ("12",), (2830200,)),
     (8498, "atOnce285", r"^(3) рішення верховного суду у справі про дострокове припинення повноважень народного депутата україни виконується негайно", ("3",), (2850000,)),
     (11726, "atOnceArticlesIn371", r"статті 283 статтями (289 6) (289 7) (289 8) пунктами 1 і 2 частини першої статті (289) цього кодексу$", ("289 6", "289 7", "289 8", "289"), (2890600, 2890700, 2890800, 2890000)),
+    (9041, "arrestGroundsParagraphNamed", r"а також не доведе існування підстав передбачених абзацом (\S+) частини другої цієї статті$", ("другим",), (2,)),
+    (8957, "evidenceDefinition", r"^(для цілей цієї статті майно є доказом) якщо воно було об.?єктом протиправних дій", ("для цілей цієї статті майно є доказом",), (2,)),
+    (8960, "arrestGrounds", r"^(не допускається накладення арешту з інших підстав) ніж з метою запобігання", ("не допускається накладення арешту з інших підстав",), (3,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -81,7 +84,12 @@ GUARDS = [
     ("reviewTermForParticipants", r"^\d з підстави визначеної пунктом \d частини \S+ статті 361 цього кодексу учасниками справи протягом тридцяти днів", [11486, 11489, 11492, 11495, 11498]),
 ]
 
-EXPECTED_COUNTS = {'reference': 491, 'selfReference': 480, 'pin': 22}
+# (name, first line, last line, the body lines between them)
+BLOCKS = [
+    ("article2896PartTwo", 8954, 8960, [8954, 8957, 8960]),
+]
+
+EXPECTED_COUNTS = {'reference': 491, 'selfReference': 480, 'pin': 25}
 EXPECTED_TALLIES = {'byKind': {'article': 157, 'bareArticle': 51, 'other': 39, 'part': 211, 'point': 33},
  'notInForce': [],
  'anchorMissing': [],
@@ -114,6 +122,11 @@ EXTRA_LEAN = [
     "/-- Three articles say their decisions are executed at once and are not in the list of article 371. -/",
     "theorem executed_at_once_outside_the_list :",
     "    (atOnce28910 ++ atOnce2832 ++ atOnce285).filter (fun a => !atOnceArticlesIn371.contains a) = [2891000, 2830200, 2850000] := by",
+    "  decide",
+    "",
+    "/-- Part nine of article 289-6 names the grounds «of the second paragraph of part two»; the",
+    "second paragraph defines evidence, the grounds stand in the third. -/",
+    "theorem arrest_grounds_paragraph_differs : arrestGroundsParagraphNamed = evidenceDefinition ∧ arrestGroundsParagraphNamed ≠ arrestGrounds := by",
     "  decide",
     "",
 ]
