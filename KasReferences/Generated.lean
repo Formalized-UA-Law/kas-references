@@ -1021,6 +1021,14 @@ def atOnceInArticle283 : List Nat := [1, 2, 3, 4, 7, 8]
 def atOnceInArticle371 : List Nat := [1, 2, 3, 4]
 /-- Line 8000: 3. -/
 def article281Decision : List Nat := [3]
+/-- Line 1478: трьох. -/
+def appealPanel : List Nat := [3]
+/-- Line 10172: трьох. -/
+def appealHearingPanel : List Nat := [3]
+/-- Line 8837: п'яти. -/
+def specialAppealPanelFirst : List Nat := [5]
+/-- Line 9386: п'яти. -/
+def specialAppealPanelSecond : List Nat := [5]
 
 theorem reference_count : references.length = 491 := rfl
 theorem self_reference_count : selfReferences.length = 480 := rfl
@@ -1068,5 +1076,11 @@ theorem added_parts_are_not_excepted :
     supremeCourtPart.all (fun p => !districtCourtsExcept.contains p) = true ∧
       antiCorruptionCourtPart.all (fun p => !localCourtsExcept.contains p) = true := by
   decide
+
+/-- Articles 33 and 310 fix the panel on appeal at three judges; articles 289-3 and 289-9 ask
+for no fewer than five. No panel is both. -/
+theorem no_panel_is_three_and_five (judges : Nat) :
+    ¬ (appealPanel.all (· == judges) = true ∧ specialAppealPanelFirst.all (· ≤ judges) = true) := by
+  simp [appealPanel, specialAppealPanelFirst]; omega
 
 end KasReferences.Generated

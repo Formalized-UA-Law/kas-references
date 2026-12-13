@@ -63,6 +63,10 @@ PINS = [
     (11726, "atOnceInArticle371", r"пунктами (\d) (\d) частини першої статті 283 статтями 289 6 289 7 289 8 пунктами", ("1", "4"), (1, 2, 3, 4)),
     (8000, "article281Decision", r"^(\d) рішення суду в адміністративній справі про усунення перешкод та заборону втручання у здійснення права на свободу мирних зібрань виконується негайно$",
      ("3",), (3,)),
+    (1478, "appealPanel", r"^3 перегляд судових рішень в адміністративних справах в апеляційному порядку здійснюється колегією у складі (\S+) суддів$", ("трьох",), (3,)),
+    (10172, "appealHearingPanel", r"^1 апеляційний розгляд здійснюється колегією суддів у складі (\S+) суддів", ("трьох",), (3,)),
+    (8837, "specialAppealPanelFirst", r"^судом апеляційної інстанції .* є верховний суд у складі колегії касаційного адміністративного суду не менше ніж з (\S+) суддів", ("п'яти",), (5,)),
+    (9386, "specialAppealPanelSecond", r"^судом апеляційної інстанції .* є верховний суд у складі колегії касаційного адміністративного суду не менше ніж із (\S+) суддів$", ("п'яти",), (5,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -71,7 +75,7 @@ GUARDS = [
      [7982, 8003]),
 ]
 
-EXPECTED_COUNTS = {'reference': 491, 'selfReference': 480, 'pin': 13}
+EXPECTED_COUNTS = {'reference': 491, 'selfReference': 480, 'pin': 17}
 EXPECTED_TALLIES = {'byKind': {'article': 157, 'bareArticle': 51, 'other': 39, 'part': 211, 'point': 33},
  'notInForce': [],
  'anchorMissing': [],
@@ -94,6 +98,12 @@ EXTRA_LEAN = [
     "    supremeCourtPart.all (fun p => !districtCourtsExcept.contains p) = true ∧",
     "      antiCorruptionCourtPart.all (fun p => !localCourtsExcept.contains p) = true := by",
     "  decide",
+    "",
+    "/-- Articles 33 and 310 fix the panel on appeal at three judges; articles 289-3 and 289-9 ask",
+    "for no fewer than five. No panel is both. -/",
+    "theorem no_panel_is_three_and_five (judges : Nat) :",
+    "    ¬ (appealPanel.all (· == judges) = true ∧ specialAppealPanelFirst.all (· ≤ judges) = true) := by",
+    "  simp [appealPanel, specialAppealPanelFirst]; omega",
     "",
 ]
 
@@ -445,6 +455,20 @@ def check_guards(lines: list[str]) -> list[dict]:
     return found
 
 
+def check_blocks(lines: list[str]) -> list[dict]:
+    """The body lines between two lines of the text, notes and anchors aside, are exactly the pinned ones."""
+    found: list[dict] = []
+    for name, first, last, expected in globals().get("BLOCKS", []):
+        hits = [
+            n for n in range(first, last + 1)
+            if lines[n - 1].strip() and not lines[n - 1].lstrip().startswith(">") and not ANCHOR_RE.match(lines[n - 1])
+        ]
+        if hits != list(expected):
+            raise ParseError(f"block {name}: lines {hits}")
+        found.append({"name": name, "lines": hits})
+    return found
+
+
 def tallies(data: dict) -> dict:
     return reference_tallies(data["references"], data["selfReferences"], data["duplicatePoints"])
 
@@ -615,6 +639,7 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "duplicatePoints": parsed["duplicatePoints"],
         "pins": number_pins(lines),
         "guards": check_guards(lines),
+        "blocks": check_blocks(lines),
     }
     data["counts"] = {
         "reference": len(data["references"]),

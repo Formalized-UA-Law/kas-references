@@ -11863,6 +11863,46 @@
       "values": [
         3
       ]
+    },
+    {
+      "line": 1478,
+      "name": "appealPanel",
+      "words": [
+        "трьох"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 10172,
+      "name": "appealHearingPanel",
+      "words": [
+        "трьох"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 8837,
+      "name": "specialAppealPanelFirst",
+      "words": [
+        "п'яти"
+      ],
+      "values": [
+        5
+      ]
+    },
+    {
+      "line": 9386,
+      "name": "specialAppealPanelSecond",
+      "words": [
+        "п'яти"
+      ],
+      "values": [
+        5
+      ]
     }
   ],
   "guards": [
@@ -11874,10 +11914,11 @@
       ]
     }
   ],
+  "blocks": [],
   "counts": {
     "reference": 491,
     "selfReference": 480,
-    "pin": 13
+    "pin": 17
   },
   "tallies": {
     "byKind": {
