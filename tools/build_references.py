@@ -67,15 +67,21 @@ PINS = [
     (10172, "appealHearingPanel", r"^1 апеляційний розгляд здійснюється колегією суддів у складі (\S+) суддів", ("трьох",), (3,)),
     (8837, "specialAppealPanelFirst", r"^судом апеляційної інстанції .* є верховний суд у складі колегії касаційного адміністративного суду не менше ніж з (\S+) суддів", ("п'яти",), (5,)),
     (9386, "specialAppealPanelSecond", r"^судом апеляційної інстанції .* є верховний суд у складі колегії касаційного адміністративного суду не менше ніж із (\S+) суддів$", ("п'яти",), (5,)),
+    (11477, "whoMayAskReview", r"^1 учасники справи а також (особи які не брали участі у справі) якщо суд вирішив питання про їхні права", ("особи які не брали участі у справі",), (362,)),
+    (9530, "atOnce28910", r"^(13) ухвала передбачена частиною одинадцятою цієї статті підлягає негайному виконанню$", ("13",), (2891000,)),
+    (8402, "atOnce2832", r"^(12) рішення суду у справах визначених цією статтею підлягають негайному виконанню", ("12",), (2830200,)),
+    (8498, "atOnce285", r"^(3) рішення верховного суду у справі про дострокове припинення повноважень народного депутата україни виконується негайно", ("3",), (2850000,)),
+    (11726, "atOnceArticlesIn371", r"статті 283 статтями (289 6) (289 7) (289 8) пунктами 1 і 2 частини першої статті (289) цього кодексу$", ("289 6", "289 7", "289 8", "289"), (2890600, 2890700, 2890800, 2890000)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
     ("appealAgainstRestriction",
      r"^\d+ апеляційна скарга на рішення адміністративного суду про встановлення обмеження щодо реалізації права на свободу мирних зібрань подається не пізніше дня наступного за днем його проголошення",
      [7982, 8003]),
+    ("reviewTermForParticipants", r"^\d з підстави визначеної пунктом \d частини \S+ статті 361 цього кодексу учасниками справи протягом тридцяти днів", [11486, 11489, 11492, 11495, 11498]),
 ]
 
-EXPECTED_COUNTS = {'reference': 491, 'selfReference': 480, 'pin': 17}
+EXPECTED_COUNTS = {'reference': 491, 'selfReference': 480, 'pin': 22}
 EXPECTED_TALLIES = {'byKind': {'article': 157, 'bareArticle': 51, 'other': 39, 'part': 211, 'point': 33},
  'notInForce': [],
  'anchorMissing': [],
@@ -104,6 +110,11 @@ EXTRA_LEAN = [
     "theorem no_panel_is_three_and_five (judges : Nat) :",
     "    ¬ (appealPanel.all (· == judges) = true ∧ specialAppealPanelFirst.all (· ≤ judges) = true) := by",
     "  simp [appealPanel, specialAppealPanelFirst]; omega",
+    "",
+    "/-- Three articles say their decisions are executed at once and are not in the list of article 371. -/",
+    "theorem executed_at_once_outside_the_list :",
+    "    (atOnce28910 ++ atOnce2832 ++ atOnce285).filter (fun a => !atOnceArticlesIn371.contains a) = [2891000, 2830200, 2850000] := by",
+    "  decide",
     "",
 ]
 

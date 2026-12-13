@@ -11903,6 +11903,62 @@
       "values": [
         5
       ]
+    },
+    {
+      "line": 11477,
+      "name": "whoMayAskReview",
+      "words": [
+        "особи які не брали участі у справі"
+      ],
+      "values": [
+        362
+      ]
+    },
+    {
+      "line": 9530,
+      "name": "atOnce28910",
+      "words": [
+        "13"
+      ],
+      "values": [
+        2891000
+      ]
+    },
+    {
+      "line": 8402,
+      "name": "atOnce2832",
+      "words": [
+        "12"
+      ],
+      "values": [
+        2830200
+      ]
+    },
+    {
+      "line": 8498,
+      "name": "atOnce285",
+      "words": [
+        "3"
+      ],
+      "values": [
+        2850000
+      ]
+    },
+    {
+      "line": 11726,
+      "name": "atOnceArticlesIn371",
+      "words": [
+        "289 6",
+        "289 7",
+        "289 8",
+        "289"
+      ],
+      "values": [
+        2890600,
+        2890700,
+        2890800,
+        2890000
+      ]
     }
   ],
   "guards": [
@@ -11912,13 +11968,23 @@
         7982,
         8003
       ]
+    },
+    {
+      "name": "reviewTermForParticipants",
+      "lines": [
+        11486,
+        11489,
+        11492,
+        11495,
+        11498
+      ]
     }
   ],
   "blocks": [],
   "counts": {
     "reference": 491,
     "selfReference": 480,
-    "pin": 17
+    "pin": 22
   },
   "tallies": {
     "byKind": {

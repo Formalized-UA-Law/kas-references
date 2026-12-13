@@ -1029,6 +1029,16 @@ def appealHearingPanel : List Nat := [3]
 def specialAppealPanelFirst : List Nat := [5]
 /-- Line 9386: п'яти. -/
 def specialAppealPanelSecond : List Nat := [5]
+/-- Line 11477: особи які не брали участі у справі. -/
+def whoMayAskReview : List Nat := [362]
+/-- Line 9530: 13. -/
+def atOnce28910 : List Nat := [2891000]
+/-- Line 8402: 12. -/
+def atOnce2832 : List Nat := [2830200]
+/-- Line 8498: 3. -/
+def atOnce285 : List Nat := [2850000]
+/-- Line 11726: 289 6 / 289 7 / 289 8 / 289. -/
+def atOnceArticlesIn371 : List Nat := [2890600, 2890700, 2890800, 2890000]
 
 theorem reference_count : references.length = 491 := rfl
 theorem self_reference_count : selfReferences.length = 480 := rfl
@@ -1082,5 +1092,10 @@ for no fewer than five. No panel is both. -/
 theorem no_panel_is_three_and_five (judges : Nat) :
     ¬ (appealPanel.all (· == judges) = true ∧ specialAppealPanelFirst.all (· ≤ judges) = true) := by
   simp [appealPanel, specialAppealPanelFirst]; omega
+
+/-- Three articles say their decisions are executed at once and are not in the list of article 371. -/
+theorem executed_at_once_outside_the_list :
+    (atOnce28910 ++ atOnce2832 ++ atOnce285).filter (fun a => !atOnceArticlesIn371.contains a) = [2891000, 2830200, 2850000] := by
+  decide
 
 end KasReferences.Generated
